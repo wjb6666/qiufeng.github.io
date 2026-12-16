@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android 点击测试 uplus scheme</title>
+<style>
+  body{padding:16px;font-family:sans-serif;font-size:15px}
+  a{display:block;margin:12px 0;padding:14px;background:#e8f0fe;border-radius:8px;font-size:15px;text-decoration:none;color:#1a3b8c;word-break:break-all}
+  button{display:block;margin:12px 0;padding:14px;width:100%;font-size:15px;border-radius:8px;border:1px solid #1a3b8c;background:#fff;color:#1a3b8c}
+  p{font-size:12px;color:#666}
+  .warn{color:#b00;font-size:13px}
+</style>
+</head>
+<body>
+<h3>点下面的链接（Android 请用系统浏览器/Chrome）</h3>
+<p class="warn">⚠️ 一定要“点”链接，不要在地址栏粘贴 uplus:// —— 浏览器地址栏输入自定义 scheme 一般无效。</p>
+
+<a href="uplus://target/https://wjb6666.github.io/qiufeng.github.io/">① uplus://target/https://wjb6666.github.io/qiufeng.github.io/</a>
+<a href="uplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html">② 同上 + index.html</a>
+<a href="uplus://jump/?type=inviteSource&jumpUrl=https%253A%252F%252Fwjb6666.github.io%252Fqiufeng.github.io%252F&jumpStart=0&jumpEnd=4102444800000">③ uplus://jump/?type=inviteSource&jumpUrl=…（双重编码）</a>
+
+<h3>如果上面点了没反应：用 intent://（Chromium 内核浏览器用，强制指定包名和 scheme）</h3>
+<a href="intent://target/https://wjb6666.github.io/qiufeng.github.io/index.html#Intent;scheme=uplus;package=com.haier.uhome.uplus;end">④ intent://…scheme=uplus;package=com.haier.uhome.uplus;end</a>
+<a href="intent://target/https://wjb6666.github.io/qiufeng.github.io/index.html#Intent;scheme=haieruplus;package=com.haier.uhome.uplus;end">⑤ 同上，scheme=haieruplus</a>
+
+<h3>或用 haieruplus 系列 scheme</h3>
+<a href="haieruplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html">⑥ haieruplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html</a>
+
+<button onclick="location.href='uplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html'">⑦ JS location.href 触发 uplus://</button>
+
+<p>点完 Android 一般会弹「在“海尔智家”中打开？」→ 选“打开/允许”。
+ 如果完全没反应，可能是：① 手机没装海尔智家；② 浏览器有「禁止网页打开应用」的开关；③ App 版本没注册这个 scheme。
+ 可用 adb 直接测：<br>
+ <code>adb shell am start -a android.intent.action.VIEW -d "uplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html" com.haier.uhome.uplus</code>
+</p>
+</body>
+</html>
