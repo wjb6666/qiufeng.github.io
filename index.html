@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>uplus bridge test</title>
+<style>
+  body{padding:12px;font-size:14px;font-family:sans-serif}
+  #status{font-weight:bold;margin:8px 0}
+  #out{white-space:pre-wrap;word-break:break-all;font-size:12px;background:#f4f4f4;padding:8px;border-radius:6px}
+</style>
+</head>
+<body>
+<h2 id="hdr">uplus bridge test</h2>
+<div id="status">text=1 — 已打开，等待调用…</div>
+<pre id="out"></pre>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  function log(s) { out.textContent += String(s) + "\n"; }
+
+  log('[env] href=' + location.href);
+  log('[env] ua=' + navigator.userAgent);
+  log('[env] _uplusNative=' + (typeof window._uplusNative));
+  log('[env] AlipayJSBridge=' + (typeof window.AlipayJSBridge));
+
+  window.__cbMap = window.__cbMap || {};
+
+  var b = window.AlipayJSBridge || (window.AlipayJSBridge = {});
+  b._handleMessageFromNative = function (str) {
+    log('[native] ' + str);
+    try {
+      var m = JSON.parse(str);
+      var cb = m && m.messageId && window.__cbMap[m.messageId];
+      if (cb) cb(m);
+    } catch (e) { log('[err] parse: ' + e); }
+  };
+
+  function call(name, cb) {
+    if (typeof window._uplusNative === 'undefined') { log('[no-bridge] ' + name); return; }
+    var id = 'cb_' + Math.random().toString(36).slice(2, 10);
+    window.__cbMap[id] = cb || function () {};
+    var msg = JSON.stringify({ requestName: name, messageId: id, data: '{}' });
+    log('[call] ' + name + ' id=' + id);
+    try { window._uplusNative.exec(msg); } catch (e) { log('[err] exec: ' + e); }
+  }
+  window.__call = call;
+
+  var fired = false;
+  function run() {
+    if (fired) return;
+    fired = true;
+    document.getElementById('status').textContent = 'text=2 — bridge 调用已发';
+    call('getLoginStatusForUser', function (m) { log('[ok] loginStatus cb'); });
+    call('getOauthDataForUser', function (m) { log('[ok] oauthData cb'); });
+    call('getUserInfoForUser', function (m) { log('[ok] userInfo cb'); });
+  }
+  window.addEventListener('load', function () { setTimeout(run, 800); });
+  setTimeout(run, 2500);
+})();
+</script>
+</body>
+</html>
