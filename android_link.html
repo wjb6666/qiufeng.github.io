@@ -1,38 +1,36 @@
-<!doctype html>
-<html lang="zh">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Android 点击测试 uplus scheme</title>
-<style>
-  body{padding:16px;font-family:sans-serif;font-size:15px}
-  a{display:block;margin:12px 0;padding:14px;background:#e8f0fe;border-radius:8px;font-size:15px;text-decoration:none;color:#1a3b8c;word-break:break-all}
-  button{display:block;margin:12px 0;padding:14px;width:100%;font-size:15px;border-radius:8px;border:1px solid #1a3b8c;background:#fff;color:#1a3b8c}
-  p{font-size:12px;color:#666}
-  .warn{color:#b00;font-size:13px}
-</style>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2775.1">
+  <style type="text/css">
+    p.p2 {margin: 0.0px 0.0px 13.0px 0.0px; font: 13.0px 'PingFang SC'; color: #aa0003; -webkit-text-stroke: #aa0003}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 15.0px 'PingFang SC'; color: #142979; -webkit-text-stroke: #142979; background-color: #e3ecfe}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 15.0px 'Helvetica Neue'; color: #142979; -webkit-text-stroke: #142979; background-color: #ffffff}
+    p.p5 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px 'PingFang SC'; color: #535353; -webkit-text-stroke: #535353; min-height: 17.0px}
+    span.s1 {font: 17.5px 'PingFang SC'; font-kerning: none}
+    span.s2 {font: 13.0px 'Apple Color Emoji'; font-kerning: none}
+    span.s3 {font-kerning: none}
+    span.s4 {font: 15.0px 'PingFang SC'; font-kerning: none; color: #142979; -webkit-text-stroke: 0px #142979}
+    span.s5 {font: 15.0px '.CJK Symbols Fallback SC'; font-kerning: none}
+    span.s6 {font: 15.0px 'PingFang SC'; font-kerning: none}
+  </style>
 </head>
 <body>
-<h3>点下面的链接（Android 请用系统浏览器/Chrome）</h3>
-<p class="warn">⚠️ 一定要“点”链接，不要在地址栏粘贴 uplus:// —— 浏览器地址栏输入自定义 scheme 一般无效。</p>
-
-<a href="uplus://target/https://wjb6666.github.io/qiufeng.github.io/">① uplus://target/https://wjb6666.github.io/qiufeng.github.io/</a>
-<a href="uplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html">② 同上 + index.html</a>
-<a href="uplus://jump/?type=inviteSource&jumpUrl=https%253A%252F%252Fwjb6666.github.io%252Fqiufeng.github.io%252F&jumpStart=0&jumpEnd=4102444800000">③ uplus://jump/?type=inviteSource&jumpUrl=…（双重编码）</a>
-
-<h3>如果上面点了没反应：用 intent://（Chromium 内核浏览器用，强制指定包名和 scheme）</h3>
-<a href="intent://target/https://wjb6666.github.io/qiufeng.github.io/index.html#Intent;scheme=uplus;package=com.haier.uhome.uplus;end">④ intent://…scheme=uplus;package=com.haier.uhome.uplus;end</a>
-<a href="intent://target/https://wjb6666.github.io/qiufeng.github.io/index.html#Intent;scheme=haieruplus;package=com.haier.uhome.uplus;end">⑤ 同上，scheme=haieruplus</a>
-
-<h3>或用 haieruplus 系列 scheme</h3>
-<a href="haieruplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html">⑥ haieruplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html</a>
-
-<button onclick="location.href='uplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html'">⑦ JS location.href 触发 uplus://</button>
-
-<p>点完 Android 一般会弹「在“海尔智家”中打开？」→ 选“打开/允许”。
- 如果完全没反应，可能是：① 手机没装海尔智家；② 浏览器有「禁止网页打开应用」的开关；③ App 版本没注册这个 scheme。
- 可用 adb 直接测：<br>
- <code>adb shell am start -a android.intent.action.VIEW -d "uplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html" com.haier.uhome.uplus</code>
-</p>
+<h3 style="margin: 0.0px 0.0px 17.5px 0.0px; font: 17.5px 'PingFang SC Semibold'; -webkit-text-stroke: #000000"><span class="s1"><b>点下面的链接（Android 请用系统浏览器/Chrome）</b></span></h3>
+<p class="p2"><span class="s2">⚠️</span><span class="s3"> 一定要“点”链接，不要在地址栏粘贴 uplus:// —— 浏览器地址栏输入自定义 scheme 一般无效。</span></p>
+<p class="p3"><span class="s3"><a href="uplus://target/https://wjb6666.github.io/qiufeng.github.io/">① uplus://target/https://wjb6666.github.io/qiufeng.github.io/<span class="s4"></span></a></span></p>
+<p class="p3"><span class="s3"><a href="uplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html">② 同上 + index.html<span class="s4"></span></a></span></p>
+<p class="p3"><span class="s3"><a href="uplus://jump/?type=inviteSource&amp;jumpUrl=https%253A%252F%252Fwjb6666.github.io%252Fqiufeng.github.io%252F&amp;jumpStart=0&amp;jumpEnd=4102444800000">③ uplus://jump/?type=inviteSource&amp;jumpUrl=…（双重编码）<span class="s4"></span></a></span></p>
+<h3 style="margin: 0.0px 0.0px 17.5px 0.0px; font: 17.5px 'PingFang SC Semibold'; -webkit-text-stroke: #000000"><span class="s1"><b>如果上面点了没反应：用 intent://（Chromium 内核浏览器用，强制指定包名和 scheme）</b></span></h3>
+<p class="p3"><span class="s3"><a href="intent://target/https://wjb6666.github.io/qiufeng.github.io/index.html#Intent;scheme=uplus;package=com.haier.uhome.uplus;end">④ intent://…scheme=uplus;package=com.haier.uhome.uplus;end<span class="s4"></span></a></span></p>
+<p class="p3"><span class="s3"><a href="intent://target/https://wjb6666.github.io/qiufeng.github.io/index.html#Intent;scheme=haieruplus;package=com.haier.uhome.uplus;end">⑤ 同上，scheme=haieruplus<span class="s4"></span></a></span></p>
+<h3 style="margin: 0.0px 0.0px 17.5px 0.0px; font: 17.5px 'PingFang SC Semibold'; -webkit-text-stroke: #000000"><span class="s1"><b>或用 haieruplus 系列 scheme</b></span></h3>
+<p class="p3"><span class="s3"><a href="haieruplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html">⑥ haieruplus://target/https://wjb6666.github.io/qiufeng.github.io/index.html<span class="s4"></span></a></span></p>
+<p class="p4"><span class="s5">⑦</span><span class="s3"> JS location.href </span><span class="s6">触发</span><span class="s3"> uplus://</span></p>
+<p class="p5"><span class="s3"></span><br></p>
 </body>
 </html>
